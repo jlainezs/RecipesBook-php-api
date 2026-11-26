@@ -83,6 +83,12 @@ doctrine:
                 prefix: 'App\Security\Domain\Model'
                 alias: User
                 is_bundle: false
+            AccountXml:
+                type: xml
+                dir: '%kernel.project_dir%/src/Identity/Infrastructure/Doctrine/Mapping'
+                prefix: 'App\Identity\Domain\Model'
+                alias: Account
+                is_bundle: false
 when@test:
     doctrine:
         dbal:
