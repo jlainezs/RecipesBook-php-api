@@ -1,5 +1,5 @@
 <?php
-namespace App\Tests\Unit\App\Tests\Unit\Identity\Domain\Exceptions;
+namespace App\Tests\Unit\Identity\Domain\Exceptions;
 
 use App\Identity\Domain\Exceptions\AccountNotFoundException;
 use PHPUnit\Framework\Attributes\Test;
