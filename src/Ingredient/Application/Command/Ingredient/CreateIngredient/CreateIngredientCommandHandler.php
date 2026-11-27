@@ -12,7 +12,7 @@ use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
-final readonly class IngredientCreateCommandHandler
+final readonly class CreateIngredientCommandHandler
 {
     public function __construct(
         private IngredientRepositoryInterface $repository,

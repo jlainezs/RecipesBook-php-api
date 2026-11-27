@@ -10,7 +10,7 @@ use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 #[AsMessageHandler]
 final readonly class DeleteIngredientCommandHandler
 {
-    public function __construct(private readonly IngredientRepositoryInterface $ingredientRepository)
+    public function __construct(private IngredientRepositoryInterface $ingredientRepository)
     {}
 
     /**
