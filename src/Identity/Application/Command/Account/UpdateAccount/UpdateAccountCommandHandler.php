@@ -26,6 +26,7 @@ readonly final class UpdateAccountCommandHandler
         {
             $account->rename($command->name);
             $account->changeDescription($command->description);
+            $this->repository->save($account);
         }
         else
         {

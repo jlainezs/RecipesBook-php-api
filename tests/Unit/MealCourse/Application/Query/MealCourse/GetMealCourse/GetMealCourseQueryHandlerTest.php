@@ -8,6 +8,7 @@ use App\MealCourse\Application\Query\MealCourse\GetMealCourse\GetMealCourseRespo
 use App\MealCourse\Domain\Exceptions\MealCourseNotFoundException;
 use App\MealCourse\Domain\Model\MealCourse;
 use App\MealCourse\Domain\Repository\MealCourseRepositoryInterface;
+use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -24,6 +25,10 @@ class GetMealCourseQueryHandlerTest extends TestCase
         $this->handler = new GetMealCourseQueryHandler($this->repository);
     }
 
+    /**
+     * @throws EmptyIdNotAllowedException
+     * @throws MealCourseNotFoundException
+     */
     #[Test]
     public function it_returns_a_response_with_dto_when_found(): void
     {

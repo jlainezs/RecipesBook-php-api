@@ -4,8 +4,10 @@ namespace App\Tests\Unit\MealCourse\Application\Command\MealCourse;
 
 use App\MealCourse\Application\Command\MealCourse\UpdateMealCourse\UpdateMealCourseCommand;
 use App\MealCourse\Application\Command\MealCourse\UpdateMealCourse\UpdateMealCourseCommandHandler;
+use App\MealCourse\Domain\Exceptions\MealCourseNotFoundException;
 use App\MealCourse\Domain\Model\MealCourse;
 use App\MealCourse\Domain\Repository\MealCourseRepositoryInterface;
+use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -22,6 +24,10 @@ class UpdateMealCourseCommandHandlerTest extends TestCase
         $this->handler = new UpdateMealCourseCommandHandler($this->repository);
     }
 
+    /**
+     * @throws EmptyIdNotAllowedException
+     * @throws MealCourseNotFoundException
+     */
     #[Test]
     public function it_renames_and_saves_the_meal_course(): void
     {
