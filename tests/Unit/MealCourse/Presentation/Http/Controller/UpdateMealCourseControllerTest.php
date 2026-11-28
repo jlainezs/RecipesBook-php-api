@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\Response;
 
-class MealCourseUpdateControllerTest extends TestCase
+class UpdateMealCourseControllerTest extends TestCase
 {
     private CommandBus $commandBus;
     private UpdateMealCourseCommandFactory $cmdFactory;
@@ -29,7 +29,7 @@ class MealCourseUpdateControllerTest extends TestCase
      * @throws EmptyIdNotAllowedException
      */
     #[Test]
-    public function it_should_update_ingredient_type(): void
+    public function it_updates_a_meal_course(): void
     {
         $id = AggregateRootId::generateId()->toString();
         $mealCourse = MealCourse::create($id, 'test');
@@ -50,13 +50,7 @@ class MealCourseUpdateControllerTest extends TestCase
             ->method('createFromRequest')
             ->withAnyParameters()
             ->willReturn(new UpdateMealCourseCommand($requestRoute->id, $requestBody->name));
-        /*
-            ->with($this->callback(
-                function (UpdateMealCourseCommand $cmd) use ($mealCourse)
-                {
-                    return $cmd->id === $mealCourse->getId()->toString();
-                }
-            ));*/
+
         $controller = new UpdateMealCourseController($this->commandBus, $this->cmdFactory);
         $response = $controller($requestRoute, $requestBody);
 
