@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class GetIngredientsController extends AbstractController
+final class GetAccountsController extends AbstractController
 {
     public function __construct(
         private readonly QueryBus $queryBus,

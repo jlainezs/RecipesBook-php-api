@@ -31,6 +31,6 @@ final class UpdateAccountController extends AbstractController
         $cmd = $this->cmdFactory->createFromRequest($routeDto, $dto);
         $this->commandBus->dispatch($cmd);
 
-        return $this->json(null, Response::HTTP_NO_CONTENT);
+        return new Response(null, Response::HTTP_NO_CONTENT);
     }
 }
