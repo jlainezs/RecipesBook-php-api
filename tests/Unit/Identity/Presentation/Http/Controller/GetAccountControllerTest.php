@@ -29,9 +29,9 @@ class GetAccountControllerTest extends TestCase
         $dto = new AccountDto(
             $id,
             'test',
-            'text description',
             new DateTimeImmutable(),
-            new DateTimeImmutable()
+            new DateTimeImmutable(),
+            'text description',
         );
         $queryBus = $this->createMock(QueryBus::class);
         $queryFactory = $this->createMock(GetAccountQueryFactory::class);

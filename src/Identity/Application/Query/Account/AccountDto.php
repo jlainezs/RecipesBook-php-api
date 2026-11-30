@@ -13,10 +13,9 @@ readonly final class AccountDto
 
         #[Assert\NotBlank]
         public string $name,
-        public ?string $description = null,
-        public  DateTimeImmutable $createdAt,
-        public  DateTimeImmutable $updatedAt
-
+        public DateTimeImmutable $createdAt,
+        public DateTimeImmutable $updatedAt,
+        public ?string $description = null
     ){}
 
     public static function fromDomain(Account $account): self
@@ -24,9 +23,9 @@ readonly final class AccountDto
         return new self(
             $account->getId()->toString(),
             $account->getName()->value(),
-            $account->getDescription(),
             $account->getCreatedAt(),
-            $account->getUpdatedAt()
+            $account->getUpdatedAt(),
+            $account->getDescription()
         );
     }
 }
