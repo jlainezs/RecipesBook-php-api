@@ -1,11 +1,11 @@
 <?php
 namespace App\Tests\Unit\Security\Application\Query\User\GetUser;
 
-use App\Security\Application\Query\User\GetUser\GetUserQuery;
-use App\Security\Application\Query\User\GetUser\GetUserQueryHandler;
-use App\Security\Domain\Exceptions\UserNotFoundException;
-use App\Security\Domain\Model\User;
-use App\Security\Domain\Repository\UserRepositoryInterface;
+use App\Identity\Application\Query\User\GetUser\GetUserQuery;
+use App\Identity\Application\Query\User\GetUser\GetUserQueryHandler;
+use App\Identity\Domain\Exceptions\UserNotFoundException;
+use App\Identity\Domain\Model\User;
+use App\Identity\Domain\Repository\UserRepositoryInterface;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\Test;

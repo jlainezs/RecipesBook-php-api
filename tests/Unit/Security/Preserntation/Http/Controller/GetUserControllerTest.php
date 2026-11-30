@@ -1,16 +1,15 @@
 <?php
 namespace App\Tests\Unit\Security\Preserntation\Http\Controller;
 
-use App\Security\Application\Query\User\GetUser\GetUserQuery;
-use App\Security\Application\Query\User\GetUser\GetUserQueryFactory;
-use App\Security\Application\Query\User\GetUser\GetUserQueryResponse;
-use App\Security\Application\Query\User\GetUser\GetUserRouteDto;
-use App\Security\Application\Query\User\UserDto;
-use App\Security\Domain\Model\User;
-use App\Security\Presentation\Http\Controller\GetUserController;
-use App\Security\Presentation\Http\Resource\UserResource;
+use App\Identity\Application\Query\User\GetUser\GetUserQuery;
+use App\Identity\Application\Query\User\GetUser\GetUserQueryFactory;
+use App\Identity\Application\Query\User\GetUser\GetUserQueryResponse;
+use App\Identity\Application\Query\User\GetUser\GetUserRouteDto;
+use App\Identity\Application\Query\User\UserDto;
+use App\Identity\Domain\Model\User;
+use App\Identity\Presentation\Http\Controller\GetUserController;
+use App\Identity\Presentation\Http\Resource\UserResource;
 use App\Shared\Application\Bus\QueryBus;
-use App\Shared\Application\Service\ApplicationDataValidator;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\Test;

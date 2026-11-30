@@ -1,14 +1,14 @@
 <?php
 namespace App\Tests\Unit\Security\Preserntation\Http\Controller;
 
-use App\Security\Application\Query\User\GetUsers\GetUsersDto;
-use App\Security\Application\Query\User\GetUsers\GetUsersQuery;
-use App\Security\Application\Query\User\GetUsers\GetUsersQueryFactory;
-use App\Security\Application\Query\User\GetUsers\GetUsersQueryResponse;
-use App\Security\Application\Query\User\UserDto;
-use App\Security\Domain\Model\User;
-use App\Security\Presentation\Http\Controller\GetUsersController;
-use App\Security\Presentation\Http\Resource\UserResource;
+use App\Identity\Application\Query\User\GetUsers\GetUsersDto;
+use App\Identity\Application\Query\User\GetUsers\GetUsersQuery;
+use App\Identity\Application\Query\User\GetUsers\GetUsersQueryFactory;
+use App\Identity\Application\Query\User\GetUsers\GetUsersQueryResponse;
+use App\Identity\Application\Query\User\UserDto;
+use App\Identity\Domain\Model\User;
+use App\Identity\Presentation\Http\Controller\GetUsersController;
+use App\Identity\Presentation\Http\Resource\UserResource;
 use App\Shared\Application\Bus\QueryBus;
 use App\Shared\Application\Query\PaginatedList\PageDto;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;

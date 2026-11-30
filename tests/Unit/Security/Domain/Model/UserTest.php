@@ -1,8 +1,8 @@
 <?php
 namespace App\Tests\Unit\Security\Domain\Model;
 
-use App\Security\Domain\Model\User;
-use App\Security\Domain\Model\UserRole;
+use App\Identity\Domain\Model\User;
+use App\Identity\Domain\Model\UserRole;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\Exceptions\EmptyRequiredNameException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;

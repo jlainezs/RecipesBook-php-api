@@ -21,7 +21,7 @@ doctrine:
             shopping_list_item_quantity: App\ShoppingList\Infrastructure\Doctrine\Type\ShoppingListItemQuantityType
             unit_of_measure_reference: App\Shared\Infrastructure\Persistence\Doctrine\Type\UnitOfMeasureReferenceType
             unit_of_measure_symbol: App\UnitOfMeasure\Infrastructure\Doctrine\Type\UnitOfMeasureSymbolType
-            user_roles: App\Security\Infrastructure\Doctrine\Type\UserRolesType
+            user_roles: App\Identity\Infrastructure\Doctrine\Type\UserRolesType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
@@ -76,12 +76,6 @@ doctrine:
                 dir: '%kernel.project_dir%/src/ShoppingList/Infrastructure/Doctrine/Mapping'
                 prefix: 'App\ShoppingList\Domain\Model'
                 alias: ShoppingList
-                is_bundle: false
-            UserXml:
-                type: xml
-                dir: '%kernel.project_dir%/src/Security/Infrastructure/Doctrine/Mapping'
-                prefix: 'App\Security\Domain\Model'
-                alias: User
                 is_bundle: false
             AccountXml:
                 type: xml

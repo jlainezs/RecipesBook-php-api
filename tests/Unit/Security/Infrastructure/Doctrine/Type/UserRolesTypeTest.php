@@ -1,8 +1,8 @@
 <?php
 namespace App\Tests\Unit\Security\Infrastructure\Doctrine\Type;
 
-use App\Security\Domain\Model\UserRole;
-use App\Security\Infrastructure\Doctrine\Type\UserRolesType;
+use App\Identity\Domain\Model\UserRole;
+use App\Identity\Infrastructure\Doctrine\Type\UserRolesType;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\ConversionException;

@@ -1,7 +1,7 @@
 <?php
 namespace App\Tests\Functional\Security\Presentation\Http\Controller;
 
-use App\Security\Presentation\Http\Resource\UserResource;
+use App\Identity\Presentation\Http\Resource\UserResource;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use App\Tests\DataFixtures\Security\LoginFixtures;

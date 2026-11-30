@@ -2,7 +2,7 @@
 
 namespace App\Tests\Unit\Security\Domain\Exception;
 
-use App\Security\Domain\Exceptions\UserNotFoundException;
+use App\Identity\Domain\Exceptions\UserNotFoundException;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\Test;

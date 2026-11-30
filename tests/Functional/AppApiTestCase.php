@@ -1,7 +1,7 @@
 <?php
 namespace App\Tests\Functional;
 
-use App\Security\Domain\Repository\UserRepositoryInterface;
+use App\Identity\Domain\Repository\UserRepositoryInterface;
 use App\Shared\Domain\ValueObjects\Email;
 use App\Tests\DataFixtures\Security\AdditionalUsersFixtures;
 use Doctrine\Common\DataFixtures\Executor\ORMExecutor;
@@ -57,13 +57,18 @@ abstract class AppApiTestCase extends WebTestCase
             'username' => $userName,
             'password' => $password,
         ]);
+        $this->assertResponseIsSuccessful();
         $this->userToken = $this->getAuthToken();
     }
 
     protected function getAuthToken(): string
     {
         $responseData = json_decode($this->client->getResponse()->getContent(), true);
-        return $responseData['token'] ?? '';
+        self::assertIsArray($responseData);
+        self::assertArrayHasKey('token', $responseData);
+        self::assertIsString($responseData['token']);
+        self::assertNotSame('', $responseData['token']);
+        return $responseData['token'];
     }
 
     protected function createExpiredToken(string $email, int $expirationTime = 3600): string

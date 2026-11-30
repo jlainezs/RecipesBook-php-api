@@ -1,11 +1,11 @@
 <?php
 namespace App\Tests\Unit\Security\Application\Command\User\DeleteUser;
 
-use App\Security\Application\Command\User\DeleteUser\DeleteUserCommand;
-use App\Security\Application\Command\User\DeleteUser\DeleteUserCommandHandler;
-use App\Security\Domain\Exceptions\UserNotFoundException;
-use App\Security\Domain\Model\User;
-use App\Security\Domain\Repository\UserRepositoryInterface;
+use App\Identity\Application\Command\User\DeleteUser\DeleteUserCommand;
+use App\Identity\Application\Command\User\DeleteUser\DeleteUserCommandHandler;
+use App\Identity\Domain\Exceptions\UserNotFoundException;
+use App\Identity\Domain\Model\User;
+use App\Identity\Domain\Repository\UserRepositoryInterface;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\Test;

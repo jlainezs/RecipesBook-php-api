@@ -2,8 +2,8 @@
 
 namespace App\Tests\Unit\Security\Infrastructure;
 
-use App\Security\Domain\Repository\UserRepositoryInterface;
-use App\Security\Infrastructure\DoctrineUsersListPager;
+use App\Identity\Domain\Repository\UserRepositoryInterface;
+use App\Identity\Infrastructure\DoctrineUsersListPager;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 

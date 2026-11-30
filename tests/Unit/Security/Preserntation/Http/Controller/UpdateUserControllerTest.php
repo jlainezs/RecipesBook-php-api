@@ -1,15 +1,14 @@
 <?php
 namespace App\Tests\Unit\Security\Preserntation\Http\Controller;
 
-use App\Security\Application\Command\User\UpdateUser\UpdateUserCommand;
-use App\Security\Application\Command\User\UpdateUser\UpdateUserCommandFactory;
-use App\Security\Application\Command\User\UpdateUser\UpdateUserDto;
-use App\Security\Application\Command\User\UpdateUser\UpdateUserRouteDto;
-use App\Security\Domain\Model\User;
-use App\Security\Domain\Model\UserRole;
-use App\Security\Presentation\Http\Controller\UpdateUserController;
+use App\Identity\Application\Command\User\UpdateUser\UpdateUserCommand;
+use App\Identity\Application\Command\User\UpdateUser\UpdateUserCommandFactory;
+use App\Identity\Application\Command\User\UpdateUser\UpdateUserDto;
+use App\Identity\Application\Command\User\UpdateUser\UpdateUserRouteDto;
+use App\Identity\Domain\Model\User;
+use App\Identity\Domain\Model\UserRole;
+use App\Identity\Presentation\Http\Controller\UpdateUserController;
 use App\Shared\Application\Bus\CommandBus;
-use App\Shared\Application\Service\ApplicationDataValidator;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\Test;

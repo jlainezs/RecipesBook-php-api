@@ -1,10 +1,10 @@
 <?php
 namespace App\Tests\Unit\Security\Application\Query\User\GetUsers;
 
-use App\Security\Application\Query\User\GetUsers\GetUsersQuery;
-use App\Security\Application\Query\User\GetUsers\GetUsersQueryHandler;
-use App\Security\Application\Service\UserItemsPager;
-use App\Security\Domain\Model\User;
+use App\Identity\Application\Query\User\GetUsers\GetUsersQuery;
+use App\Identity\Application\Query\User\GetUsers\GetUsersQueryHandler;
+use App\Identity\Application\Service\UserItemsPager;
+use App\Identity\Domain\Model\User;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;

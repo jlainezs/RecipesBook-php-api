@@ -1,14 +1,14 @@
 <?php
 namespace App\Tests\Unit\Security\Application\Command\User\CreateUser;
 
-use App\Security\Application\Command\User\CreateUser\CreateUserCommand;
-use App\Security\Application\Command\User\CreateUser\CreateUserCommandHandler;
-use App\Security\Application\Service\ApplicationPasswordHasher;
-use App\Security\Domain\Exceptions\UserEmailAlreadyInUseException;
-use App\Security\Domain\Model\User;
-use App\Security\Domain\Model\UserRole;
-use App\Security\Domain\Repository\UserRepositoryInterface;
-use App\Security\Domain\Service\UserEmailUniquenessChecker;
+use App\Identity\Application\Command\User\CreateUser\CreateUserCommand;
+use App\Identity\Application\Command\User\CreateUser\CreateUserCommandHandler;
+use App\Identity\Application\Service\ApplicationPasswordHasher;
+use App\Identity\Domain\Exceptions\UserEmailAlreadyInUseException;
+use App\Identity\Domain\Model\User;
+use App\Identity\Domain\Model\UserRole;
+use App\Identity\Domain\Repository\UserRepositoryInterface;
+use App\Identity\Domain\Service\UserEmailUniquenessChecker;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;

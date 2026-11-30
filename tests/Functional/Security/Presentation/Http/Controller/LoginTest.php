@@ -36,7 +36,10 @@ class LoginTest extends AppApiTestCase
     public function login_with_wrong_credentials_will_fail(string $userName, string $password):void
     {
         // act
-        $this->loginWithUser($userName, $password);
+        $this->client->jsonRequest('POST', '/api/v1/login_check', [
+            'username' => $userName,
+            'password' => $password,
+        ]);
         $responseData = $this->assertProblemDetailsResponse(Response::HTTP_UNAUTHORIZED);
         $this->assertEquals("Bad credentials", $responseData['title']);
     }

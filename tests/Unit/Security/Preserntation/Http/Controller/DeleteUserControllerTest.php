@@ -1,10 +1,10 @@
 <?php
 namespace App\Tests\Unit\Security\Preserntation\Http\Controller;
 
-use App\Security\Application\Command\User\DeleteUser\DeleteUserCommand;
-use App\Security\Application\Command\User\DeleteUser\DeleteUserCommandFactory;
-use App\Security\Application\Command\User\DeleteUser\DeleteUserDto;
-use App\Security\Presentation\Http\Controller\DeleteUserController;
+use App\Identity\Application\Command\User\DeleteUser\DeleteUserCommand;
+use App\Identity\Application\Command\User\DeleteUser\DeleteUserCommandFactory;
+use App\Identity\Application\Command\User\DeleteUser\DeleteUserDto;
+use App\Identity\Presentation\Http\Controller\DeleteUserController;
 use App\Shared\Application\Bus\CommandBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;

@@ -7,7 +7,7 @@ security:
     providers:
         app_user_provider:
             entity:
-                class: App\Security\Domain\Model\User
+                class: App\Identity\Domain\Model\User
                 property: email
 
     firewalls:

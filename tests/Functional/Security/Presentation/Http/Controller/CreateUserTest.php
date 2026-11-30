@@ -2,8 +2,8 @@
 
 namespace App\Tests\Functional\Security\Presentation\Http\Controller;
 
-use App\Security\Domain\Model\UserRole;
-use App\Security\Presentation\Http\Resource\UserResource;
+use App\Identity\Domain\Model\UserRole;
+use App\Identity\Presentation\Http\Resource\UserResource;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Tests\DataFixtures\Security\AdditionalUsersFixtures;
 use App\Tests\DataFixtures\Security\LoginFixtures;
