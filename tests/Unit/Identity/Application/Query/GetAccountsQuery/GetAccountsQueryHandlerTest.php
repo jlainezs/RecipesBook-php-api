@@ -63,7 +63,7 @@ class GetAccountsQueryHandlerTest extends TestCase
         $response = ($this->handler)(new GetAccountsQuery(0, 20));
 
         $this->assertInstanceOf(GetAccountsQueryResponse::class, $response);
-        $this->assertEmpty($response->accounts);
+        $this->assertEmpty($response->items);
     }
 
     #[Test]

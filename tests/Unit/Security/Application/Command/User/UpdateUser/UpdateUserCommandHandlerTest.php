@@ -3,16 +3,19 @@ namespace App\Tests\Unit\Security\Application\Command\User\UpdateUser;
 use App\Security\Application\Command\User\UpdateUser\UpdateUserCommand;
 use App\Security\Application\Command\User\UpdateUser\UpdateUserCommandHandler;
 use App\Security\Application\Service\ApplicationPasswordHasher;
+use App\Security\Domain\Exceptions\UserEmailAlreadyInUseException;
 use App\Security\Domain\Exceptions\UserNotFoundException;
 use App\Security\Domain\Model\User;
 use App\Security\Domain\Repository\UserRepositoryInterface;
 use App\Security\Domain\Service\UserEmailUniquenessChecker;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 class UpdateUserCommandHandlerTest extends TestCase
 {
     private UserRepositoryInterface $repository;
@@ -33,6 +36,7 @@ class UpdateUserCommandHandlerTest extends TestCase
     /**
      * @throws EmptyIdNotAllowedException
      * @throws UserNotFoundException
+     * @throws UserEmailAlreadyInUseException
      */
     #[Test]
     public function it_creates_an_user(): void
@@ -80,6 +84,7 @@ class UpdateUserCommandHandlerTest extends TestCase
     /**
      * @throws EmptyIdNotAllowedException
      * @throws UserNotFoundException
+     * @throws UserEmailAlreadyInUseException
      */
     #[Test]
     public function it_does_not_change_password_if_it_is_not_provided(): void
@@ -125,6 +130,7 @@ class UpdateUserCommandHandlerTest extends TestCase
 
     /**
      * @throws EmptyIdNotAllowedException
+     * @throws UserEmailAlreadyInUseException
      */
     #[Test]
     public function it_throws_when_user_is_not_found(): void

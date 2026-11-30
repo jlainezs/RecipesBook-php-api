@@ -7,10 +7,12 @@ use App\Security\Application\Service\UserItemsPager;
 use App\Security\Domain\Model\User;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
+#[AllowMockObjectsWithoutExpectations]
 class GetUsersQueryHandlerTest extends TestCase
 {
     private UserItemsPager&Stub $pager;

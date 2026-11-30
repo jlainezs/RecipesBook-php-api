@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class DoctrineAccountListPagerTest extends TestCase
 {
-    private DoctrineAccountsListPager $oager;
+    private DoctrineAccountsListPager $pager;
     private AccountRepositoryInterface $repository;
 
     public function setUp(): void

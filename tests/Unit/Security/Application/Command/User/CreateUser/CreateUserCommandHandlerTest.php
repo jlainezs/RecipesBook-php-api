@@ -11,11 +11,13 @@ use App\Security\Domain\Repository\UserRepositoryInterface;
 use App\Security\Domain\Service\UserEmailUniquenessChecker;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+#[AllowMockObjectsWithoutExpectations]
 class CreateUserCommandHandlerTest extends TestCase
 {
     private UserRepositoryInterface&MockObject $repository;
