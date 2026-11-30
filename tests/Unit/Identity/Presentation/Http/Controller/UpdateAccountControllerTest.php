@@ -6,7 +6,7 @@ use App\Identity\Application\Command\Account\UpdateAccount\UpdateAccountCommandF
 use App\Identity\Application\Command\Account\UpdateAccount\UpdateAccountDto;
 use App\Identity\Application\Command\Account\UpdateAccount\UpdateAccountRouteDto;
 use App\Identity\Domain\Model\Account;
-use App\Identity\Presentation\Http\Controller\UpdateAccountController;
+use App\Identity\Presentation\Http\Controller\Account\UpdateAccountController;
 use App\Shared\Application\Bus\CommandBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;

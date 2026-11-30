@@ -1,5 +1,5 @@
 <?php
-namespace App\Identity\Presentation\Http\Controller;
+namespace App\Identity\Presentation\Http\Controller\User;
 
 use App\Identity\Application\Command\User\CreateUser\CreateUserCommandFactory;
 use App\Identity\Application\Command\User\CreateUser\CreateUserDto;

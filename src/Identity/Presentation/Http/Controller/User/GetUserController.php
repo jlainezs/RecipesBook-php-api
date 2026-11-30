@@ -1,5 +1,5 @@
 <?php
-namespace App\Identity\Presentation\Http\Controller;
+namespace App\Identity\Presentation\Http\Controller\User;
 
 use App\Identity\Application\Query\User\GetUser\GetUserQueryFactory;
 use App\Identity\Application\Query\User\GetUser\GetUserRouteDto;

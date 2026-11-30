@@ -4,7 +4,7 @@ namespace App\Tests\Unit\Identity\Presentation\Http\Controller;
 use App\Identity\Application\Command\Account\DeleteAccount\DeleteAccountCommand;
 use App\Identity\Application\Command\Account\DeleteAccount\DeleteAccountCommandFactory;
 use App\Identity\Application\Command\Account\DeleteAccount\DeleteAccountRouteDto;
-use App\Identity\Presentation\Http\Controller\DeleteAccountController;
+use App\Identity\Presentation\Http\Controller\Account\DeleteAccountController;
 use App\Shared\Application\Bus\CommandBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;

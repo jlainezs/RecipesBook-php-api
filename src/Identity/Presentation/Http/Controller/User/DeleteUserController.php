@@ -1,5 +1,5 @@
 <?php
-namespace App\Identity\Presentation\Http\Controller;
+namespace App\Identity\Presentation\Http\Controller\User;
 
 use App\Identity\Application\Command\User\DeleteUser\DeleteUserCommandFactory;
 use App\Identity\Application\Command\User\DeleteUser\DeleteUserDto;

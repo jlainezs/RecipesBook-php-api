@@ -7,7 +7,7 @@ use App\Identity\Application\Command\User\UpdateUser\UpdateUserDto;
 use App\Identity\Application\Command\User\UpdateUser\UpdateUserRouteDto;
 use App\Identity\Domain\Model\User;
 use App\Identity\Domain\Model\UserRole;
-use App\Identity\Presentation\Http\Controller\UpdateUserController;
+use App\Identity\Presentation\Http\Controller\User\UpdateUserController;
 use App\Shared\Application\Bus\CommandBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;

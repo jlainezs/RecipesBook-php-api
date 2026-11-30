@@ -1,5 +1,5 @@
 <?php
-namespace App\Identity\Presentation\Http\Controller;
+namespace App\Identity\Presentation\Http\Controller\Account;
 
 use App\Identity\Application\Command\Account\DeleteAccount\DeleteAccountCommandFactory;
 use App\Identity\Application\Command\Account\DeleteAccount\DeleteAccountRouteDto;

@@ -7,7 +7,7 @@ use App\Identity\Application\Query\User\GetUser\GetUserQueryResponse;
 use App\Identity\Application\Query\User\GetUser\GetUserRouteDto;
 use App\Identity\Application\Query\User\UserDto;
 use App\Identity\Domain\Model\User;
-use App\Identity\Presentation\Http\Controller\GetUserController;
+use App\Identity\Presentation\Http\Controller\User\GetUserController;
 use App\Identity\Presentation\Http\Resource\UserResource;
 use App\Shared\Application\Bus\QueryBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;

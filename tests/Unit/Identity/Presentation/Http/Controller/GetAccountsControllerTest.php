@@ -6,7 +6,7 @@ use App\Identity\Application\Query\Account\GetAccounts\GetAccountsQuery;
 use App\Identity\Application\Query\Account\GetAccounts\GetAccountsQueryDto;
 use App\Identity\Application\Query\Account\GetAccounts\GetAccountsQueryFactory;
 use App\Identity\Application\Query\Account\GetAccounts\GetAccountsQueryResponse;
-use App\Identity\Presentation\Http\Controller\GetAccountsController;
+use App\Identity\Presentation\Http\Controller\Account\GetAccountsController;
 use App\Identity\Presentation\Http\Resource\AccountResource;
 use App\Shared\Application\Bus\QueryBus;
 use App\Shared\Application\Query\PaginatedList\PageDto;

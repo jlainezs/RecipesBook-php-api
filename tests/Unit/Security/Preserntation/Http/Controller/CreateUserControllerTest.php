@@ -5,7 +5,7 @@ use App\Identity\Application\Command\User\CreateUser\CreateUserCommand;
 use App\Identity\Application\Command\User\CreateUser\CreateUserCommandFactory;
 use App\Identity\Application\Command\User\CreateUser\CreateUserDto;
 use App\Identity\Domain\Model\UserRole;
-use App\Identity\Presentation\Http\Controller\CreateUserController;
+use App\Identity\Presentation\Http\Controller\User\CreateUserController;
 use App\Identity\Presentation\Http\Resource\UserResource;
 use App\Shared\Application\Bus\CommandBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;

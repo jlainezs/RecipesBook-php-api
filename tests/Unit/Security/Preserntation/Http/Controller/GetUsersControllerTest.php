@@ -7,7 +7,7 @@ use App\Identity\Application\Query\User\GetUsers\GetUsersQueryFactory;
 use App\Identity\Application\Query\User\GetUsers\GetUsersQueryResponse;
 use App\Identity\Application\Query\User\UserDto;
 use App\Identity\Domain\Model\User;
-use App\Identity\Presentation\Http\Controller\GetUsersController;
+use App\Identity\Presentation\Http\Controller\User\GetUsersController;
 use App\Identity\Presentation\Http\Resource\UserResource;
 use App\Shared\Application\Bus\QueryBus;
 use App\Shared\Application\Query\PaginatedList\PageDto;

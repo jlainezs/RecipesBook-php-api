@@ -6,7 +6,7 @@ use App\Identity\Application\Query\Account\GetAccount\GetAccountDto;
 use App\Identity\Application\Query\Account\GetAccount\GetAccountQuery;
 use App\Identity\Application\Query\Account\GetAccount\GetAccountQueryFactory;
 use App\Identity\Application\Query\Account\GetAccount\GetAccountResponse;
-use App\Identity\Presentation\Http\Controller\GetAccountController;
+use App\Identity\Presentation\Http\Controller\Account\GetAccountController;
 use App\Identity\Presentation\Http\Resource\AccountResource;
 use App\Shared\Application\Bus\QueryBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;

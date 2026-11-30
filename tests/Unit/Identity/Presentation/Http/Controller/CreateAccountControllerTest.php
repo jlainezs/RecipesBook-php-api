@@ -5,7 +5,7 @@ namespace App\Tests\Unit\Identity\Presentation\Http\Controller;
 use App\Identity\Application\Command\Account\CreateAccount\CreateAccountCommand;
 use App\Identity\Application\Command\Account\CreateAccount\CreateAccountCommandFactory;
 use App\Identity\Application\Command\Account\CreateAccount\CreateAccountDto;
-use App\Identity\Presentation\Http\Controller\CreateAccountController;
+use App\Identity\Presentation\Http\Controller\Account\CreateAccountController;
 use App\Identity\Presentation\Http\Resource\AccountResource;
 use App\Shared\Application\Bus\CommandBus;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
