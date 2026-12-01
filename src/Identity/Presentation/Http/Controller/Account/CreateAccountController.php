@@ -5,6 +5,7 @@ use App\Identity\Application\Command\Account\CreateAccount\CreateAccountCommandF
 use App\Identity\Application\Command\Account\CreateAccount\CreateAccountDto;
 use App\Identity\Presentation\Http\Resource\AccountResource;
 use App\Shared\Application\Bus\CommandBus;
+use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Presentation\Http\JsonApi\JsonApi;
 use App\Shared\Presentation\Http\JsonApi\JsonApiResponse;
 use App\Shared\Presentation\Http\ValueResolver\MapJsonApiPayload;
@@ -20,6 +21,9 @@ final class CreateAccountController extends AbstractController
         private readonly AccountResource $resource,
     ){}
 
+    /**
+     * @throws EmptyIdNotAllowedException
+     */
     #[Route('/api/v1/accounts', 'account_create', defaults: [JsonApi::ROUTE_FLAG => true], methods: ['POST'])]
     public function __invoke(
         #[MapJsonApiPayload(AccountResource::TYPE)]
