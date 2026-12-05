@@ -33,7 +33,7 @@ class CreateUserControllerTest extends TestCase
             'password',
             'John',
             'Doe',
-            [UserRole::USER]
+            UserRole::USER->value
         );
 
         $commandFactory->expects($this->once())
@@ -45,7 +45,7 @@ class CreateUserControllerTest extends TestCase
                 $request->password,
                 $request->firstName,
                 $request->lastName,
-                $request->roles
+                UserRole::USER
             ));
 
         $commandBus->expects($this->once())

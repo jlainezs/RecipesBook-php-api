@@ -36,7 +36,6 @@ class GetUsersQueryHandlerTest extends TestCase
             password: 'password1',
             firstName: 'firstName1',
             lastName: 'lastName1',
-            roles: []
         );
         $user2 = User::create(
             AggregateRootId::generateId()->toString(),
@@ -44,7 +43,6 @@ class GetUsersQueryHandlerTest extends TestCase
             password: 'password2',
             firstName: 'firstName2',
             lastName: 'lastName2',
-            roles: []
         );
 
         $this->pager

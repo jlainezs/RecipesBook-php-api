@@ -33,7 +33,6 @@ class GetUserControllerTest extends TestCase
             'password',
             'first name',
             'last name',
-            []
         );
 
         $queryFactory->expects($this->once())
@@ -52,7 +51,7 @@ class GetUserControllerTest extends TestCase
                     $user->getEmail()->value(),
                     $user->getFirstName()->value(),
                     $user->getLastName()->value(),
-                    $user->getRoles(),
+                    $user->getRole()->value,
                     $user->getCreatedAt(),
                     $user->getUpdatedAt()
                 )

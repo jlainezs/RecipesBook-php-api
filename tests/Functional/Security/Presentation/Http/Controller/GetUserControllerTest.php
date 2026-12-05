@@ -57,7 +57,7 @@ class GetUserControllerTest extends AppApiTestCase
         $this->assertEquals(LoginFixtures::FIRST_NAME, $document->data->attributes->firstName);
         $this->assertObjectHasProperty('lastName',  $document->data->attributes);
         $this->assertEquals(LoginFixtures::LAST_NAME, $document->data->attributes->lastName);
-        $this->assertObjectHasProperty('roles',  $document->data->attributes);
+        $this->assertObjectHasProperty('role',  $document->data->attributes);
     }
 
     #[Test]

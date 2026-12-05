@@ -32,7 +32,7 @@ final class LoginFixtures extends Fixture
             self::PASSWORD,
             self::FIRST_NAME,
             self::LAST_NAME,
-            [UserRole::USER]
+            UserRole::USER
         );
         $user->changePassword($this->userPasswordHasher->hashPassword($user, self::PASSWORD));
         $manager->persist($user);

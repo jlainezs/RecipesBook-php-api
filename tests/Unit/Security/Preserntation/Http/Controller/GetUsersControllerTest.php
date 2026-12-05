@@ -43,7 +43,6 @@ class GetUsersControllerTest extends TestCase
             'password1',
             'first name 1',
             'last name 1',
-            []
         );
         $user2 = User::create(
             AggregateRootId::generateId()->toString(),
@@ -51,7 +50,6 @@ class GetUsersControllerTest extends TestCase
             'password2',
             'first name2',
             'last name2',
-            []
         );
         $request = new GetUsersDto(
             new PageDto(0, 20),
@@ -74,7 +72,7 @@ class GetUsersControllerTest extends TestCase
                         $user1->getEmail()->value(),
                         $user1->getFirstName()->value(),
                         $user1->getLastName()->value(),
-                        $user1->getRoles(),
+                        $user1->getRole()->value,
                         $user1->getCreatedAt(),
                         $user1->getCreatedAt()
                     ),
@@ -83,7 +81,7 @@ class GetUsersControllerTest extends TestCase
                         $user2->getEmail()->value(),
                         $user2->getFirstName()->value(),
                         $user2->getLastName()->value(),
-                        $user2->getRoles(),
+                        $user2->getRole()->value,
                         $user2->getCreatedAt(),
                         $user2->getCreatedAt()
                     )

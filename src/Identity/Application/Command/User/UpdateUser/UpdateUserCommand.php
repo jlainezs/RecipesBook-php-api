@@ -22,7 +22,6 @@ final readonly class UpdateUserCommand
         #[Assert\NotBlank]
         public string $lastName,
 
-        #[Assert\All([new Assert\Type(UserRole::class)])]
-        public array $roles
+        public ?UserRole $role = null,
     ){}
 }

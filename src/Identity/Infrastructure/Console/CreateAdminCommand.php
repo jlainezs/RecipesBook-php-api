@@ -32,7 +32,7 @@ final class CreateAdminCommand extends Command
         $firstName = $io->ask('First name');
         $lastName = $io->ask('Last name');
         $email = $io->ask('Email');
-        $roles = [UserRole::SUPER_ADMIN];
+        $role = UserRole::SUPER_ADMIN->value;
 
         try
         {
@@ -43,7 +43,7 @@ final class CreateAdminCommand extends Command
                 $password,
                 $firstName,
                 $lastName,
-                $roles,
+                $role,
             );
             $cmd = $this->commandFactory->createFromDto($dto);
             $this->commandBus->dispatch($cmd);

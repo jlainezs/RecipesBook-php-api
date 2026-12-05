@@ -29,7 +29,7 @@ final readonly class UserResource
             'attributes' => [
                 'firstName' => $userDto->firstName,
                 'lastName' => $userDto->lastName,
-                'roles' => $userDto->roles,
+                'role' => $userDto->role,
                 'email' => $userDto->email,
                 'createdAt' => $userDto->createdAt,
                 'updatedAt' => $userDto->updatedAt,

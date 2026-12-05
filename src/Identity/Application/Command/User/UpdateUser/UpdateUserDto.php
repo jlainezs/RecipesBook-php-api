@@ -8,6 +8,6 @@ final readonly class UpdateUserDto
         public ?string $password,
         public string $firstName,
         public string $lastName,
-        public array $roles
+        public ?string $role = null,
     ){}
 }

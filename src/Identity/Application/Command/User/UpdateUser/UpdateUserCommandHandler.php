@@ -38,7 +38,11 @@ final readonly class UpdateUserCommandHandler
             $user->changeEmail($newEmail);
             $user->changeFirstName(new RequiredName($command->firstName));
             $user->changeLastName(new RequiredName($command->lastName));
-            $user->setRoles($command->roles);
+
+            if ($command->role !== null)
+            {
+                $user->changeRole($command->role);
+            }
 
             if (!empty($command->password))
             {

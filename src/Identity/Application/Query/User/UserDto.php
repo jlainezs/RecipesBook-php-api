@@ -11,7 +11,7 @@ final readonly class UserDto
         public string $email,
         public string $firstName,
         public string $lastName,
-        public array $roles,
+        public string $role,
         public DateTimeImmutable $createdAt,
         public DateTimeImmutable $updatedAt
     ) {}
@@ -23,7 +23,7 @@ final readonly class UserDto
             $user->getEmail()->value(),
             $user->getFirstName()->value(),
             $user->getLastName()->value(),
-            $user->getRoles(),
+            $user->getRole()->value,
             $user->getCreatedAt(),
             $user->getUpdatedAt()
         );

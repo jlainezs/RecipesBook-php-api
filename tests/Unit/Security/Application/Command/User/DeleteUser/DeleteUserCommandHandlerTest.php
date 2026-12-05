@@ -5,6 +5,7 @@ use App\Identity\Application\Command\User\DeleteUser\DeleteUserCommand;
 use App\Identity\Application\Command\User\DeleteUser\DeleteUserCommandHandler;
 use App\Identity\Domain\Exceptions\UserNotFoundException;
 use App\Identity\Domain\Model\User;
+use App\Identity\Domain\Model\UserRole;
 use App\Identity\Domain\Repository\UserRepositoryInterface;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
 use App\Shared\Domain\ValueObjects\AggregateRootId;
@@ -31,7 +32,7 @@ class DeleteUserCommandHandlerTest extends TestCase
             'password',
             'First',
             'Last',
-            []
+            UserRole::USER
         );
         $id = $user->getId();
 

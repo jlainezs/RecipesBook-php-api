@@ -31,7 +31,7 @@ class UpdateUserControllerTest extends TestCase
             'password',
             'first',
             'last',
-            [UserRole::USER]
+            UserRole::USER
         );
 
         $requestId = new UpdateUserRouteDto($user->getId()->toString());
@@ -40,7 +40,7 @@ class UpdateUserControllerTest extends TestCase
             null,
             "First updated",
             "Last updated",
-            [UserRole::USER->value]
+            UserRole::USER->value
         );
 
 
@@ -59,7 +59,7 @@ class UpdateUserControllerTest extends TestCase
                     null,
                     $request->firstName,
                     $request->lastName,
-                    $request->roles
+                    UserRole::USER
                 )
             );
 

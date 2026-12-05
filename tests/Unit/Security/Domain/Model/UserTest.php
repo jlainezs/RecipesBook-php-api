@@ -24,7 +24,6 @@ class UserTest extends TestCase
             'XXXXX',
             "User",
             "Last",
-            [],
         );
         $this->assertEquals('email@email.com', $user->getEmail()->value());
         $this->assertEquals(['ROLE_USER'], $user->getRoles());
@@ -43,7 +42,6 @@ class UserTest extends TestCase
             'XXXXX',
             "User",
             "Last",
-            [],
         );
         $user2 = User::create(
             AggregateRootId::generateId()->toString(),
@@ -51,7 +49,6 @@ class UserTest extends TestCase
             'XXXXX',
             "User222",
             "Last333",
-            [],
         );
         $this->assertNotEquals($user1->getUserIdentifier(), $user2->getUserIdentifier());
     }
@@ -70,7 +67,6 @@ class UserTest extends TestCase
             'XXXXX',
             $value,
             "Last333",
-            [],
         );
     }
 
@@ -88,7 +84,6 @@ class UserTest extends TestCase
             'XXXXX',
             "Name",
             $value,
-            [],
         );
     }
 
@@ -104,7 +99,6 @@ class UserTest extends TestCase
             'XXXXX',
             "John",
             "Doe",
-            [],
         );
         $this->assertContains(UserRole::USER->value, $user->getRoles());
     }

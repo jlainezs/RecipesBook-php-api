@@ -25,7 +25,7 @@ final class AdditionalUsersFixtures extends Fixture
             'xxx',
             'One',
             'User',
-            [UserRole::USER]
+            UserRole::USER
         );
         $this->testUsers[] = User::create(
             AggregateRootId::generateId()->toString(),
@@ -33,7 +33,7 @@ final class AdditionalUsersFixtures extends Fixture
             'yyy',
             'Two',
             'User',
-            [UserRole::USER]
+            UserRole::USER
         );
     }
 

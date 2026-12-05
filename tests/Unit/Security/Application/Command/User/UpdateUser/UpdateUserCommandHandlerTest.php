@@ -6,6 +6,7 @@ use App\Identity\Application\Service\ApplicationPasswordHasher;
 use App\Identity\Domain\Exceptions\UserEmailAlreadyInUseException;
 use App\Identity\Domain\Exceptions\UserNotFoundException;
 use App\Identity\Domain\Model\User;
+use App\Identity\Domain\Model\UserRole;
 use App\Identity\Domain\Repository\UserRepositoryInterface;
 use App\Identity\Domain\Service\UserEmailUniquenessChecker;
 use App\Shared\Domain\Exceptions\EmptyIdNotAllowedException;
@@ -51,7 +52,7 @@ class UpdateUserCommandHandlerTest extends TestCase
             'password',
             'first',
             'last',
-            []
+            UserRole::USER
         );
         $id = $user->getId();
 
@@ -71,14 +72,14 @@ class UpdateUserCommandHandlerTest extends TestCase
             $id->toString(),
             'eml@eml1.com',
             'password2',
-                    'firstUpdated',
-                    'lastUpdated',
-                []
+            'firstUpdated',
+            'lastUpdated',
+            UserRole::ADMIN
         ));
         $this->assertEquals('eml@eml1.com', $user->getEmail());
         $this->assertEquals('firstUpdated', $user->getFirstName()->value());
         $this->assertEquals('lastUpdated', $user->getLastName()->value());
-        $this->toString('password2', $user->getPassword());
+        $this->assertEquals(UserRole::ADMIN, $user->getRole());
     }
 
     /**
@@ -95,7 +96,7 @@ class UpdateUserCommandHandlerTest extends TestCase
             'password',
             'first',
             'last',
-            []
+            UserRole::USER
         );
         $id = $user->getId();
 
@@ -120,12 +121,12 @@ class UpdateUserCommandHandlerTest extends TestCase
             null,
             'firstUpdated',
             'lastUpdated',
-            []
+            null
         ));
         $this->assertEquals('eml@eml1.com', $user->getEmail());
         $this->assertEquals('firstUpdated', $user->getFirstName()->value());
         $this->assertEquals('lastUpdated', $user->getLastName()->value());
-        $this->toString('password', $user->getPassword());
+        $this->assertEquals(UserRole::USER, $user->getRole());
     }
 
     /**
@@ -154,9 +155,9 @@ class UpdateUserCommandHandlerTest extends TestCase
             $id,
             'eml@eml.com',
             'password',
-                    'first',
-                    'last',
-                []
+            'first',
+            'last',
+            null
         ));
     }
 }

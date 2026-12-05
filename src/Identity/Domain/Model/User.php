@@ -6,7 +6,6 @@ use App\Shared\Domain\ValueObjects\AggregateRootId;
 use App\Shared\Domain\ValueObjects\Email;
 use App\Shared\Domain\ValueObjects\RequiredName;
 use DateTimeImmutable;
-use InvalidArgumentException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
@@ -19,7 +18,8 @@ final class User implements UserInterface, PasswordAuthenticatedUserInterface
         private string                     $password,
         private RequiredName               $firstName,
         private RequiredName               $lastName,
-        private array                      $roles,
+        private UserRole                   $role,
+        private iterable                   $memberOf,
         readonly private DateTimeImmutable $createdAt,
         private DateTimeImmutable          $updatedAt,
     ){}
@@ -33,17 +33,18 @@ final class User implements UserInterface, PasswordAuthenticatedUserInterface
         string $password,
         string $firstName,
         string $lastName,
-        array $roles,
+        UserRole $role = UserRole::USER,
     ):self {
         return new self(
-            new AggregateRootId($id),
-            new Email($email),
-            $password,
-            new RequiredName($firstName),
-            new RequiredName($lastName),
-            $roles,
-            new DateTimeImmutable(),
-            new DateTimeImmutable(),
+            id: new AggregateRootId($id),
+            email: new Email($email),
+            password: $password,
+            firstName: new RequiredName($firstName),
+            lastName: new RequiredName($lastName),
+            role: $role,
+            memberOf:[],
+            createdAt: new DateTimeImmutable(),
+            updatedAt: new DateTimeImmutable(),
         );
     }
 
@@ -57,37 +58,25 @@ final class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getRoles(): array
     {
-        $roles = array_map(
-            fn(UserRole $role) => $role->value,
-            $this->roles
-        );
-        $roles[] = UserRole::USER->value;
-
-        return array_unique($roles);
+        return array_values(array_unique([
+            $this->role->value,
+            UserRole::USER->value,
+        ]));
     }
 
-    public function setRoles(array $roles):void
+    public function getRole(): UserRole
     {
-        $tmpRoles = [];
-        foreach ($roles as $role)
-        {
-            if (is_string($role))
-            {
-                $userRole = UserRole::tryFrom($role);
-                if (!$userRole)
-                {
-                    throw new InvalidArgumentException(sprintf("Invalid role %s", $role));
-                }
+        return $this->role;
+    }
 
-                $tmpRoles[] = $userRole;
-            }
-            else if ($role instanceof UserRole)
-            {
-                $tmpRoles[] = $role;
-            };
-        }
+    public function changeRole(UserRole $role): void
+    {
+        $this->role = $role;
+    }
 
-        $this->roles = $tmpRoles;
+    public function getMemberOf(): iterable
+    {
+        return $this->memberOf;
     }
 
     /**
@@ -151,5 +140,23 @@ final class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getUpdatedAt(): DateTimeImmutable
     {
         return $this->updatedAt;
+    }
+
+    public function getRoleForAccount(AggregateRootId $accountId): ?UserRole
+    {
+        foreach ($this->getMemberOf() as $accountMember)
+        {
+            if ($accountMember->getAccountId()->toString() === $accountId->toString())
+            {
+                return $accountMember->getRole();
+            }
+        }
+
+        return null;
+    }
+
+    public function isMemberOf(AggregateRootId $accountId): bool
+    {
+        return $this->getRoleForAccount($accountId) !== null;
     }
 }

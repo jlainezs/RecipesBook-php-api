@@ -60,7 +60,7 @@ class UpdateUserTest extends AppApiTestCase
                     'password' => 'newpassword',
                     'firstName' => 'John',
                     'lastName' => 'Doe',
-                    'roles' => [UserRole::USER],
+                    'role' => UserRole::USER->value,
                 ]
             ]
         ];
@@ -82,7 +82,7 @@ class UpdateUserTest extends AppApiTestCase
                     'password' => 'newpassword',
                     'firstName' => 'John',
                     'lastName' => 'Doe',
-                    'roles' => ['Wrong role'],
+                    'role' => 'Wrong role',
                 ]
             ]
         ];
@@ -107,7 +107,7 @@ class UpdateUserTest extends AppApiTestCase
                     'password' => 'newpassword',
                     'firstName' => 'John',
                     'lastName' => 'Doe',
-                    'roles' => [UserRole::USER],
+                    'role' => UserRole::USER->value,
                 ]
             ]
         ];

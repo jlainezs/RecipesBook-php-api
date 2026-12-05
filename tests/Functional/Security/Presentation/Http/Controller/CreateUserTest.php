@@ -59,7 +59,7 @@ class CreateUserTest extends AppApiTestCase
             'password' => 'password',
             'firstName' => 'John',
             'lastName' => 'Doe',
-            'roles' => [UserRole::USER],
+            'role' => UserRole::USER->value,
         ];
         $document = [
             'data' => [
@@ -82,7 +82,7 @@ class CreateUserTest extends AppApiTestCase
             'password' => 'password',
             'firstName' => 'John',
             'lastName' => 'Doe',
-            'roles' => [UserRole::USER],
+            'role' => UserRole::USER->value,
         ];
         $document = [
             'data' => [
@@ -108,7 +108,7 @@ class CreateUserTest extends AppApiTestCase
                     'password' => 'password',
                     'firstName' => 'John',
                     'lastName' => 'Doe',
-                    'roles' => [UserRole::USER],
+                    'role' => UserRole::USER->value,
                 ]
             ]
         ];
@@ -120,7 +120,7 @@ class CreateUserTest extends AppApiTestCase
                     'password' => 'password',
                     'firstName' => 'Jane',
                     'lastName' => 'Doe',
-                    'roles' => [UserRole::USER],
+                    'role' => UserRole::USER->value,
                 ]
             ]
         ];

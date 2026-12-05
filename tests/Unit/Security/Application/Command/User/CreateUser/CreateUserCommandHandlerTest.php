@@ -56,7 +56,7 @@ class CreateUserCommandHandlerTest extends TestCase
             "password",
             "firstName",
             "lastName",
-            [UserRole::USER]
+            UserRole::USER
         ));
     }
 }

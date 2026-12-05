@@ -1,6 +1,7 @@
 <?php
 namespace App\Identity\Application\Command\User\CreateUser;
 
+use App\Identity\Domain\Model\UserRole;
 use App\Shared\Application\Security\IsAuthorized;
 use App\Shared\Application\Security\SecurityRole;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -20,6 +21,6 @@ readonly final class CreateUserCommand
         public string $firstName,
         #[Assert\NotBlank(message: "Last name is required")]
         public string $lastName,
-        public array $roles
+        public UserRole $role = UserRole::USER,
     ){}
 }

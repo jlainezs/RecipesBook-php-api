@@ -9,7 +9,15 @@
         <id name="id" type="aggregate_root_id" column="id">
             <generator strategy="NONE"/>
         </id>
-
+        <one-to-many field="members"
+                     target-entity="App\Identity\Domain\Model\AccountMember"
+                     mapped-by="account"
+                     orphan-removal="true">
+            <cascade>
+                <cascade-persist/>
+                <cascade-remove/>
+            </cascade>
+        </one-to-many>
         <field name="name" type="required_name" column="name"/>
         <field name="description" length="2048" column="description" nullable="true"/>
         <field name="createdAt" type="datetime_immutable" column="created_at"/>

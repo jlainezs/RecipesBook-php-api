@@ -37,7 +37,6 @@ class GetUserQueryHandlerTest extends TestCase
             'password',
             'Test',
             'User',
-            []
         );
 
         $this->repository
