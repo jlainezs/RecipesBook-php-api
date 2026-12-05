@@ -1,4 +1,3 @@
-TODO: **doing** Add account management. Need to bind users with accounts. One user is bounded to 1 or more accounts.
 TODO: Add an owner for entities: each entity will be bound to an account.
 TODO: Add ABAC access control to control ownership of assets: one user can only access assets owned by its account. New assets will be bound to the user account.
 TODO: Pagination lacks of last and meta.total: need a count() in the pager. next is computed supposing there are more pages when current page is full.
